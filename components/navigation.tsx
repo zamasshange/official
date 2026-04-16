@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { usePathname } from "next/navigation"
 import Link from "next/link"
+import Image from "next/image"
 import { cn } from "@/lib/utils"
 import { Menu, X } from "lucide-react"
 
@@ -68,7 +69,23 @@ export function Navigation() {
             : "bg-transparent"
         )}
       >
-        <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-center">
+        <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between"          {/* Logo */}
+          <Link 
+            href="/" 
+            className="flex-shrink-0 flex items-center gap-2 group hover:opacity-80 transition-opacity"
+            aria-label="Home"
+          >
+            <div className="relative w-10 h-10">
+              <Image
+                src="/images/logo.png"
+                alt="ZS Logo"
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
+            <span className="hidden sm:block text-lg font-bold text-foreground">Zama</span>
+          </Link>
           {/* Nav Links - Desktop */}
           <ul className="hidden md:flex items-center gap-10">
             {navItems.map((item) => (
